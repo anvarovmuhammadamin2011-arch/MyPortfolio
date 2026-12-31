@@ -273,18 +273,18 @@ function Cursor({ language }) {
   return <div className="pointer-follower" aria-hidden="true"><div className="pointer-ring"><div className="pointer-label"><span className="pointer-arrow">↗</span><span>{tr(c.cursor, language)}</span></div></div></div>;
 }
 
-export default function App() {
-  const [language, setLanguage] = useState(getLanguage);
+export default function App({ prerender = false } = {}) {
+  const [language, setLanguage] = useState(() => prerender ? 'uz' : getLanguage());
   const [filter, setFilter] = useState('all');
   const [preview, setPreview] = useState(null);
-  const [introActive, setIntroActive] = useState(() => !reduceMotion());
-  const [arrived, setArrived] = useState(() => reduceMotion());
+  const [introActive, setIntroActive] = useState(() => !prerender && !reduceMotion());
+  const [arrived, setArrived] = useState(() => !prerender && reduceMotion());
   const [introKey, setIntroKey] = useState(0);
   const motion = useRef(null);
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = language === 'ru' ? 'Анваров Мухаммадамин — Full Stack Developer & AI Engineer' : 'Anvarov Muhammadamin — Full Stack Developer & AI Engineer';
+    document.title = 'Anvarov Muhammadamin | Full Stack Developer & AI Engineer';
     try { localStorage.setItem('anvarov-language', language); } catch { /* storage is optional */ }
     motion.current?.refresh();
   }, [language]);

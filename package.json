@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr seo-prerender.jsx --target node18 --outDir .seo-build && node .seo-build/seo-prerender.js",
     "preview": "vite preview"
   },
   "dependencies": {
